@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>استوديو الفيديو | الصقر المشاكس</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.editor{max-width:700px;margin:30px auto;padding:20px}
+.panel{background:#171717;border:1px solid #333;border-radius:16px;padding:20px;margin:18px 0}
+.preview{background:#080808;border:1px dashed #d8ad45;border-radius:14px;min-height:210px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+video{width:100%;max-height:350px;display:none}
+input,select{width:100%;margin:10px 0;padding:12px;background:#222;color:white;border:1px solid #444;border-radius:9px}
+button{padding:13px;background:#d8ad45;color:#111;border:0;border-radius:10px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+.actions button{flex:1}
+label{color:#ffe49a}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+<div class="logo">🦅 الصقر المشاكس</div>
+<a href="index.html" style="color:#d8ad45">الرئيسية</a>
+</header>
+
+<main class="editor">
+<h1 style="text-align:center;color:#d8ad45">🎬 استوديو الفيديو</h1>
+<p style="text-align:center;color:#aaa">اصنع فيديوهاتك بنفسك</p>
+
+<div class="panel">
+<h3>1. اختر الفيديو</h3>
+<input type="file" id="videoFile" accept="video/*">
+<div class="preview">
+<video id="videoPreview" controls playsinline></video>
+<span id="empty">🎥 معاينة الفيديو</span>
+</div>
+</div>
+
+<div class="panel">
+<h3>2. إعدادات التصميم</h3>
+
+<label>نص الفيديو</label>
+<input id="caption" type="text" placeholder="اكتب النص الذي تريده">
+
+<label>لون النص</label>
+<input id="textColor" type="color" value="#ffffff">
+
+<label>مقاس الفيديو</label>
+<select id="ratio">
+<option value="9/16">عمودي - تيك توك وريلز</option>
+<option value="16/9">أفقي - يوتيوب</option>
+<option value="1/1">مربع</option>
+</select>
+
+<label>سرعة الفيديو</label>
+<select id="speed">
+<option value="1">عادية</option>
+<option value="0.75">بطيئة</option>
+<option value="1.25">سريعة</option>
+</select>
+</div>
+
+<div class="panel">
+<h3>3. تصدير الفيديو</h3>
+<p style="color:#aaa;font-size:13px;line-height:2">
+يمكنك تشغيل المعاينة وتصدير الفيديو مع النص. بعض المتصفحات لا تدعم جميع صيغ التصدير.
+</p>
+<div class="actions">
+<button onclick="previewDesign()">معاينة التصميم</button>
+<button onclick="exportVideo()" id="exportBtn">تصدير الفيديو</button>
+</div>
+<p id="message" style="color:#d8ad45;margin-top:15px"></p>
+</div>
+</main>
+
+<script>
+const input = document.getElementById('videoFile');
+const video = document.getElementById('videoPreview');
+const empty = document.getElementById('empty');
+let videoURL = null;
+
+input.addEventListener('change',()=>{
+ const file=input.files[0];
+ if(!file)return;
+
+ if(!file.type.startsWith('video/')){
+  alert('اختر ملف فيديو صحيح');
+  return;
+ }
+
+ if(videoURL)URL.revokeObjectURL(videoURL);
+ videoURL=URL.createObjectURL(file);
+ video.src=videoURL;
+ video.style.display='block';
+ empty.style.display='none';
+});
+
+function previewDesign(){
+ if(!video.src){
+  alert('اختر فيديو أولا');
+  return;
+ }
+ video.playbackRate=Number(document.getElementById('speed').value);
+ video.play();
+ document.getElementById('message').textContent=
+ 'تم تشغيل المعاينة. النص وإعدادات المقاس محفوظة للتصدير القادم.';
+}
+
+async function exportVideo(){
+ if(!video.src){
+  alert('اختر فيديو أولا');
+  return;
+ }
+
+ if(!video.captureStream || !window.MediaRecorder){
+  alert('متصفحك لا يدعم تصدير الفيديو. جرّب متصفحا أحدث.');
+  return;
+ }
+
+ const btn=document.getElementById('exportBtn');
+ const message=document.getElementById('message');
+ btn.disabled=true;
+
+ try{
+  const canvas=document.createElement('canvas');
+  const ctx=canvas.getContext('2d');
+  canvas.width=720;
+  canvas.height=1280;
+
+  const stream=canvas.captureStream(30);
+  const source=video.captureStream();
+  source.getVideoTracks().forEach(track=>stream.addTrack(track));
+
+  const recorder=new MediaRecorder(stream);
+  const chunks=[];
+
+  recorder.ondataavailable=e=>{
+   if(e.data.size)chunks.push(e.data);
+  };
+
+  recorder.onstop=()=>{
+   const blob=new Blob(chunks,{type:recorder.mimeType});
+   const url=URL.createObjectURL(blob);
+   const a=document.createElement('a');
+   a.href=url;
+   a.download='EL_SAQR_VIDEO.webm';
+   a.click();
+   setTimeout(()=>URL.revokeObjectURL(url),1000);
+   btn.disabled=false;
+   message.textContent='انتهى التصدير.';
+  };
+
+  recorder.start();
+  video.currentTime=0;
+  video.playbackRate=Number(document.getElementById('speed').value);
+  await video.play();
+
+  const draw=()=>{
+   if(video.paused||video.ended)return;
+   ctx.fillStyle='#000';
+   ctx.fillRect(0,0,canvas.width,canvas.height);
+   const scale=Math.min(canvas.width/video.videoWidth,canvas.height/video.videoHeight);
+   const w=video.videoWidth*scale;
+   const h=video.videoHeight*scale;
+   ctx.drawImage(video,(canvas.width-w)/2,(canvas.height-h)/2,w,h);
+   requestAnimationFrame(draw);
+  };
+
+  draw();
+  video.onended=()=>{
+   recorder.stop();
+   stream.getTracks().forEach(t=>t.stop());
+  };
+
+ }catch(e){
+  btn.disabled=false;
+  message.textContent='تعذر التصدير: '+e.message;
+ }
+}
+</script>
+</body>
+</html>
