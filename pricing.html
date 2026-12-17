@@ -1,75 +1,73 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>الاشتراكات | الصقر المشاكس</title>
-<link rel="stylesheet" href="style.css">
-<style>
-.pricing{max-width:650px;margin:35px auto;padding:20px}
-.plan{background:#171717;border:1px solid #333;padding:22px;border-radius:16px;margin:18px 0;text-align:center}
-.plan h2{color:#d8ad45}
-.price{font-size:38px;color:#ffe49a;font-weight:900;margin:12px}
-.plan p{color:#aaa;line-height:2}
-.plan button{background:#d8ad45;border:0;padding:12px 25px;border-radius:10px;font-weight:bold;margin-top:15px}
-.premium{border-color:#d8ad45;background:#211b0e}
-.note{background:#111;border:1px solid #333;padding:15px;border-radius:12px;color:#aaa;line-height:2}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <title>الباقات | الصقر المشاكس</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header class="topbar">
-<div class="logo">🦅 الصقر المشاكس</div>
-<a href="index.html" style="color:#d8ad45">الرئيسية</a>
+  <a class="logo" href="index.html">🦅 الصقر المشاكس</a>
+  <nav>
+    <a href="index.html">الرئيسية</a>
+    <a href="photo.html">الصور</a>
+    <a href="video.html">الفيديو</a>
+  </nav>
 </header>
 
-<main class="pricing">
-<h1 style="color:#d8ad45;text-align:center">👑 اختر باقتك</h1>
-<p style="text-align:center;color:#aaa;margin:15px">ابدأ مجانًا ثم اختر الباقة المناسبة</p>
+<main class="container section">
+  <h1 class="section-title">باقات الصقر المشاكس</h1>
 
-<div class="plan">
-<h2>Free</h2>
-<div class="price">مجاني</div>
-<p>تجربة مجانية مرة واحدة لكل جهاز</p>
-</div>
+  <div class="tools-grid">
 
-<div class="plan">
-<h2>Basic</h2>
-<div class="price">30 جنيه</div>
-<p>باقة البداية</p>
-<button onclick="requestPlan('Basic',30)">طلب الاشتراك</button>
-</div>
+    <div class="price-card">
+      <h3>الباقة الأساسية</h3>
+      <div class="price">30 جنيه</div>
+      <p>أدوات تعديل الصور الأساسية.</p>
+      <p>تجربة أدوات التصميم.</p>
+      <button class="btn" onclick="requestPlan('الأساسية')">
+        طلب الباقة
+      </button>
+    </div>
 
-<div class="plan premium">
-<h2>Pro ⭐</h2>
-<div class="price">60 جنيه</div>
-<p>باقة المحترفين</p>
-<button onclick="requestPlan('Pro',60)">طلب الاشتراك</button>
-</div>
+    <div class="price-card">
+      <h3>باقة Pro</h3>
+      <div class="price">60 جنيه</div>
+      <p>مميزات تصميم إضافية.</p>
+      <p>فلاتر وتأثيرات متنوعة.</p>
+      <button class="btn" onclick="requestPlan('Pro')">
+        طلب الباقة
+      </button>
+    </div>
 
-<div class="plan">
-<h2>Premium 👑</h2>
-<div class="price">100 جنيه</div>
-<p>الباقة المميزة</p>
-<button onclick="requestPlan('Premium',100)">طلب الاشتراك</button>
-</div>
+    <div class="price-card">
+      <h3>الباقة المميزة</h3>
+      <div class="price">100 جنيه</div>
+      <p>كل مميزات الباقات السابقة.</p>
+      <p>مزايا إضافية مستقبلية.</p>
+      <button class="btn" onclick="requestPlan('Premium')">
+        طلب الباقة
+      </button>
+    </div>
 
-<div class="note">
-<strong style="color:#d8ad45">طريقة الدفع</strong>
-<p>بعد اختيار الباقة، ستظهر لك تعليمات التواصل مع صاحب الأداة لتأكيد الاشتراك والدفع عبر فودافون كاش.</p>
-</div>
+  </div>
 
-<div id="message" class="note" style="display:none;margin-top:15px"></div>
+  <div class="card" style="margin-top:25px">
+    <h3>طلب الاشتراك</h3>
+    <p id="message">اختار الباقة المناسبة لعرض طلب تجريبي.</p>
+  </div>
 </main>
 
+<footer class="footer">الصقر المشاكس © 2026</footer>
+
 <script>
-function requestPlan(name,price){
- const message=document.getElementById('message');
- message.style.display='block';
- message.textContent=
- 'طلب باقة '+name+' بقيمة '+price+
- ' جنيه. تواصل مع صاحب الأداة لتأكيد تفاصيل الدفع. لم يتم تنفيذ أي عملية دفع.';
+function requestPlan(plan) {
+  document.getElementById('message').textContent =
+    'اخترت باقة ' + plan +
+    '. هذا طلب تجريبي فقط، ولا يتم تحصيل أي أموال أو تفعيل اشتراك.';
 }
 </script>
 
