@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الذكاء الاصطناعي | الصقر المشاكس</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.ai-box{max-width:650px;margin:35px auto;padding:20px}
+.panel{background:#171717;border:1px solid #333;border-radius:16px;padding:20px;margin-top:20px}
+textarea{width:100%;min-height:130px;background:#090909;color:white;border:1px solid #444;border-radius:12px;padding:15px;font:inherit;margin:15px 0}
+button{width:100%;padding:14px;background:#d8ad45;border:0;border-radius:10px;font-weight:bold}
+.result{background:#101010;border:1px solid #333;border-radius:12px;padding:15px;margin-top:15px;line-height:2;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<header class="topbar">
+<div class="logo">🦅 الصقر المشاكس</div>
+<a href="index.html" style="color:#d8ad45">الرئيسية</a>
+</header>
+
+<main class="ai-box">
+<h1 style="color:#d8ad45;text-align:center">✨ مساعد الصقر الذكي</h1>
+<p style="color:#aaa;text-align:center;margin:15px">مساعدك الإبداعي لكتابة أفكار الصور والفيديوهات</p>
+
+<div class="panel">
+<h3 style="color:#ffe49a">اكتب فكرتك</h3>
+<textarea id="prompt" placeholder="مثلا: اكتب فكرة فيديو احترافي عن كرة القدم..."></textarea>
+<button onclick="generateIdea()">إنشاء فكرة إبداعية</button>
+<div class="result" id="result">أفكارك الإبداعية ستظهر هنا...</div>
+</div>
+</main>
+
+<script>
+function generateIdea(){
+ const prompt=document.getElementById('prompt').value.trim();
+ const result=document.getElementById('result');
+
+ if(!prompt){
+  alert('اكتب فكرتك أولا');
+  return;
+ }
+
+ const ideas=[
+  'ابدأ الفيديو بلقطة جذابة، ثم اعرض الفكرة الأساسية مع انتقالات ناعمة.',
+  'استخدم إضاءة سينمائية وألوانا متناسقة مع موسيقى مناسبة.',
+  'اختم الفيديو بعنوان قصير وعبارة تشجع المشاهد على التفاعل.'
+ ];
+
+ result.textContent=
+ '🦅 فكرة الصقر المشاكس\n\nموضوعك: '+prompt+
+ '\n\n'+ideas.join('\n\n')+
+ '\n\nملاحظة: هذه اقتراحات جاهزة وليست نتيجة نموذج ذكاء اصطناعي متصل.';
+}
+</script>
+</body>
+</html>
