@@ -1,0 +1,21 @@
+
+{
+  "name": "الصقر المشاكس",
+  "short_name": "الصقر",
+  "description": "استوديو تعديل الصور وتصميم الفيديوهات",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#080808",
+  "theme_color": "#080808",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
