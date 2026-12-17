@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تعديل الصور | الصقر المشاكس</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.editor {
+  max-width:650px;
+  margin:30px auto;
+  padding:20px;
+}
+.upload {
+  display:block;
+  background:#191919;
+  border:2px dashed #d8ad45;
+  padding:35px 15px;
+  text-align:center;
+  border-radius:16px;
+  cursor:pointer;
+}
+.upload input {display:none}
+.preview {
+  margin-top:20px;
+  text-align:center;
+}
+.preview img {
+  display:none;
+  width:100%;
+  max-height:450px;
+  object-fit:contain;
+  border-radius:15px;
+}
+.controls {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+  margin-top:25px;
+}
+.control {
+  background:#171717;
+  padding:13px;
+  border-radius:12px;
+}
+.control label {
+  display:block;
+  color:#ffe49a;
+  font-size:13px;
+  margin-bottom:10px;
+}
+input[type=range] {width:100%;accent-color:#d8ad45}
+.actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:20px;
+}
+.actions button {
+  flex:1;
+  min-width:120px;
+  padding:13px;
+  border:1px solid #d8ad45;
+  background:#d8ad45;
+  color:#111;
+  font-weight:bold;
+  border-radius:10px;
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="logo">🦅 الصقر المشاكس</div>
+  <a href="index.html" style="color:#d8ad45">الرئيسية</a>
+</header>
+
+<main class="editor">
+<h1 style="color:#d8ad45;text-align:center">📸 استوديو الصور</h1>
+<p style="text-align:center;color:#aaa;margin:15px">
+حوّل صورك إلى مظهر تصوير احترافي
+</p>
+
+<label class="upload">
+  <div style="font-size:40px">📷</div>
+  <strong>اضغط لاختيار صورة</strong>
+  <p style="color:#aaa;font-size:12px">JPG - PNG - WEBP</p>
+  <input type="file" id="file" accept="image/jpeg,image/png,image/webp">
+</label>
+
+<div class="preview">
+  <img id="preview" alt="معاينة الصورة">
+</div>
+
+<div class="controls">
+  <div class="control">
+    <label>السطوع</label>
+    <input type="range" id="brightness" min="50" max="150" value="100">
+  </div>
+  <div class="control">
+    <label>التباين</label>
+    <input type="range" id="contrast" min="50" max="150" value="100">
+  </div>
+  <div class="control">
+    <label>التشبع</label>
+    <input type="range" id="saturate" min="0" max="200" value="100">
+  </div>
+  <div class="control">
+    <label>الدفء</label>
+    <input type="range" id="warmth" min="0" max="100" value="0">
+  </div>
+</div>
+
+<div class="actions">
+  <button onclick="applyPreset()">ستايل iPhone</button>
+  <button onclick="resetPhoto()">إعادة ضبط</button>
+  <button onclick="downloadPhoto()">حفظ الصورة</button>
+</div>
+
+</main>
+
+<script>
+const file = document.getElementById('file');
+const preview = document.getElementById('preview');
+let originalImage = null;
+
+const controls = ['brightness','contrast','saturate','warmth'];
+
+file.addEventListener('change', function() {
+  const selected = this.files[0];
+  if (!selected) return;
+
+  if (!selected.type.startsWith('image/')) {
+    alert('اختر صورة صحيحة');
+    return;
+  }
+
+  if (selected.size > 12 * 1024 * 1024) {
+    alert('حجم الصورة يجب ألا يتجاوز 12 ميجابايت');
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = function(e) {
+    originalImage = new Image();
+    originalImage.onload = function() {
+      preview.src = e.target.result;
+      preview.style.display = 'block';
+      resetPhoto();
+    };
+    originalImage.src = e.target.result;
+  };
+
+  reader.readAsDataURL(selected);
+});
+
+function updatePhoto() {
+  if (!originalImage) return;
+
+  const b = document.getElementById('brightness').value;
+  const c = document.getElementById('contrast').value;
+  const s = document.getElementById('saturate').value;
+  const w = document.getElementById('warmth').value;
+
+  preview.style.filter =
+    `brightness(${b}%) contrast(${c}%) saturate(${s}%) sepia(${w * 0.3}%)`;
+}
+
+controls.forEach(id => {
+  document.getElementById(id).addEventListener('input', updatePhoto);
+});
+
+function applyPreset() {
+  document.getElementById('brightness').value = 105;
+  document.getElementById('contrast').value = 110;
+  document.getElementById('saturate').value = 115;
+  document.getElementById('warmth').value = 15;
+  updatePhoto();
+}
+
+function resetPhoto() {
+  document.getElementById('brightness').value = 100;
+  document.getElementById('contrast').value = 100;
+  document.getElementById('saturate').value = 100;
+  document.getElementById('warmth').value = 0;
+  updatePhoto();
+}
+
+function downloadPhoto() {
+  if (!originalImage) {
+    alert('اختار صورة الأول');
+    return;
+  }
+
+  const canvas = document.createElement('canvas');
+  canvas.width = originalImage.naturalWidth;
+  canvas.height = originalImage.naturalHeight;
+
+  const ctx = canvas.getContext('2d');
+
+  const b = document.getElementById('brightness').value;
+  const c = document.getElementById('contrast').value;
+  const s = document.getElementById('saturate').value;
+  const w = document.getElementById('warmth').value;
+
+  ctx.filter =
+    `brightness(${b}%) contrast(${c}%) saturate(${s}%) sepia(${w * 0.3}%)`;
+
+  ctx.drawImage(originalImage, 0, 0);
+
+  const link = document.createElement('a');
+  link.download = 'EL_SAQR_Photo.png';
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+}
+</script>
+
+</body>
+</html>
