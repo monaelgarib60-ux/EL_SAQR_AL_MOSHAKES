@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قوالب الصقر المشاكس</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.templates {
+  width:92%;
+  max-width:900px;
+  margin:30px auto;
+}
+.template-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+  gap:15px;
+}
+.template {
+  background:#151515;
+  border:1px solid #51451f;
+  border-radius:15px;
+  overflow:hidden;
+  cursor:pointer;
+}
+.template.active {
+  border:2px solid #d4af37;
+}
+.cover {
+  height:210px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:45px;
+  background:linear-gradient(145deg,#252525,#080808);
+}
+.template-info {
+  padding:13px;
+}
+.template-info h3 {
+  color:#d4af37;
+  font-size:15px;
+}
+.template-info p {
+  color:#aaa;
+  font-size:12px;
+}
+.editor {
+  margin-top:25px;
+  padding:20px;
+  background:#151515;
+  border:1px solid #51451f;
+  border-radius:15px;
+}
+#preview {
+  display:block;
+  width:100%;
+  max-height:420px;
+  background:#050505;
+  object-fit:contain;
+  margin:15px auto;
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+<a class="logo" href="index.html">🦅 الصقر المشاكس</a>
+<nav>
+<a href="index.html">الرئيسية</a>
+<a href="photo.html">الصور</a>
+<a href="video.html">الفيديو</a>
+</nav>
+</header>
+
+<main class="templates">
+
+<h1 class="section-title">🦅 مكتبة القوالب</h1>
+<p style="text-align:center;color:#aaa;margin-bottom:25px">
+اختار قالبك وابدأ تصميم الفيديو.
+</p>
+
+<div class="template-grid">
+
+<div class="template active" onclick="chooseTemplate('cinematic',this)">
+<div class="cover">🎬</div>
+<div class="template-info">
+<h3>سينمائي</h3>
+<p>ألوان داكنة وانتقالات ناعمة</p>
+</div>
+</div>
+
+<div class="template" onclick="chooseTemplate('flash',this)">
+<div class="cover">⚡</div>
+<div class="template-info">
+<h3>فلاش ترند</h3>
+<p>ومضات وانتقالات سريعة</p>
+</div>
+</div>
+
+<div class="template" onclick="chooseTemplate('sport',this)">
+<div class="cover">🏆</div>
+<div class="template-info">
+<h3>رياضي</h3>
+<p>ستايل حماسي</p>
+</div>
+</div>
+
+<div class="template" onclick="chooseTemplate('neon',this)">
+<div class="cover">✨</div>
+<div class="template-info">
+<h3>نيون</h3>
+<p>إضاءة وألوان لامعة</p>
+</div>
+</div>
+
+</div>
+
+<section class="editor">
+<h2 style="color:#d4af37">تجهيز الفيديو</h2>
+
+<label>اختار صورك أو فيديوهاتك</label>
+<input type="file" id="mediaFiles" accept="image/*,video/*" multiple>
+
+<p id="count" style="color:#aaa">لم يتم اختيار ملفات بعد.</p>
+
+<video id="preview" controls playsinline></video>
+
+<button class="btn" onclick="makePreview()">
+معاينة القالب
+</button>
+
+<p id="status" style="color:#d4af37;margin-top:15px">
+اختار قالبًا وملفاتك للبدء.
+</p>
+</section>
+
+</main>
+
+<footer class="footer">الصقر المشاكس © 2026</footer>
+
+<script>
+let selectedTemplate = 'cinematic';
+
+const filesInput = document.getElementById('mediaFiles');
+const preview = document.getElementById('preview');
+const statusText = document.getElementById('status');
+
+function chooseTemplate(name, element) {
+  selectedTemplate = name;
+
+  document.querySelectorAll('.template').forEach(item => {
+    item.classList.remove('active');
+  });
+
+  element.classList.add('active');
+  statusText.textContent = 'تم اختيار القالب. ارفع ملفاتك للمعاينة.';
+}
+
+filesInput.addEventListener('change', () => {
+  const files = [...filesInput.files];
+
+  document.getElementById('count').textContent =
+    'عدد الملفات المختارة: ' + files.length;
+
+  if (!files.length) return;
+
+  const firstVideo = files.find(file =>
+    file.type.startsWith('video/')
+  );
+
+  const firstImage = files.find(file =>
+    file.type.startsWith('image/')
+  );
+
+  const selected = firstVideo || firstImage;
+
+  if (selected) {
+    preview.src = URL.createObjectURL(selected);
+
+    if (selected.type.startsWith('video/')) {
+      preview.poster = '';
+    } else {
+      preview.poster = selected.type.startsWith('image/')
+        ? preview.src
+        : '';
+    }
+  }
+});
+
+function makePreview() {
+  if (!filesInput.files.length) {
+    alert('اختار صور أو فيديوهات الأول');
+    return;
+  }
+
+  const names = {
+    cinematic: 'سينمائي',
+    flash: 'فلاش ترند',
+    sport: 'رياضي',
+    neon: 'نيون'
+  };
+
+  statusText.textContent =
+    'تم تجهيز اختيار قالب ' + names[selectedTemplate] +
+    '. مرحلة تركيب كل الملفات والتصدير قيد التطوير.';
+}
+</script>
+
+</body>
+</html>
