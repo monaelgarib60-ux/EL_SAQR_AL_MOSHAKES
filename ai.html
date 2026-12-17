@@ -1,58 +1,61 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>الذكاء الاصطناعي | الصقر المشاكس</title>
-<link rel="stylesheet" href="style.css">
-<style>
-.ai-box{max-width:650px;margin:35px auto;padding:20px}
-.panel{background:#171717;border:1px solid #333;border-radius:16px;padding:20px;margin-top:20px}
-textarea{width:100%;min-height:130px;background:#090909;color:white;border:1px solid #444;border-radius:12px;padding:15px;font:inherit;margin:15px 0}
-button{width:100%;padding:14px;background:#d8ad45;border:0;border-radius:10px;font-weight:bold}
-.result{background:#101010;border:1px solid #333;border-radius:12px;padding:15px;margin-top:15px;line-height:2;white-space:pre-wrap}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <title>مساعد الصقر الذكي</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
 <header class="topbar">
-<div class="logo">🦅 الصقر المشاكس</div>
-<a href="index.html" style="color:#d8ad45">الرئيسية</a>
+  <a class="logo" href="index.html">🦅 الصقر المشاكس</a>
+  <nav>
+    <a href="index.html">الرئيسية</a>
+    <a href="photo.html">الصور</a>
+    <a href="video.html">الفيديو</a>
+  </nav>
 </header>
 
-<main class="ai-box">
-<h1 style="color:#d8ad45;text-align:center">✨ مساعد الصقر الذكي</h1>
-<p style="color:#aaa;text-align:center;margin:15px">مساعدك الإبداعي لكتابة أفكار الصور والفيديوهات</p>
+<main class="container section">
+  <h1 class="section-title">مساعد الصقر الذكي</h1>
 
-<div class="panel">
-<h3 style="color:#ffe49a">اكتب فكرتك</h3>
-<textarea id="prompt" placeholder="مثلا: اكتب فكرة فيديو احترافي عن كرة القدم..."></textarea>
-<button onclick="generateIdea()">إنشاء فكرة إبداعية</button>
-<div class="result" id="result">أفكارك الإبداعية ستظهر هنا...</div>
-</div>
+  <div class="card">
+    <p>اكتب فكرتك، وسنساعدك في تحويلها إلى خطة إبداعية.</p>
+
+    <textarea id="prompt" rows="5"
+      placeholder="مثلاً: عايز فكرة فيديو عن كرة القدم..."></textarea>
+
+    <button class="btn" onclick="generateIdea()">إنشاء فكرة</button>
+
+    <div id="result" class="card" style="margin-top:20px;display:none">
+      <h3>الاقتراح</h3>
+      <p id="answer"></p>
+    </div>
+  </div>
 </main>
 
+<footer class="footer">الصقر المشاكس © 2026</footer>
+
 <script>
-function generateIdea(){
- const prompt=document.getElementById('prompt').value.trim();
- const result=document.getElementById('result');
+function generateIdea() {
+  const prompt = document.getElementById('prompt').value.trim();
+  const result = document.getElementById('result');
+  const answer = document.getElementById('answer');
 
- if(!prompt){
-  alert('اكتب فكرتك أولا');
-  return;
- }
+  if (!prompt) {
+    alert('اكتب فكرتك الأول');
+    return;
+  }
 
- const ideas=[
-  'ابدأ الفيديو بلقطة جذابة، ثم اعرض الفكرة الأساسية مع انتقالات ناعمة.',
-  'استخدم إضاءة سينمائية وألوانا متناسقة مع موسيقى مناسبة.',
-  'اختم الفيديو بعنوان قصير وعبارة تشجع المشاهد على التفاعل.'
- ];
+  answer.textContent =
+    'فكرتك: ' + prompt +
+    '\n\nاقتراح للتنفيذ: ابدأ بمقدمة قصيرة وجذابة، ثم اعرض أهم النقاط بصور واضحة وانتقالات مناسبة، واختم برسالة مميزة تشجع المشاهد على التفاعل.';
 
- result.textContent=
- '🦅 فكرة الصقر المشاكس\n\nموضوعك: '+prompt+
- '\n\n'+ideas.join('\n\n')+
- '\n\nملاحظة: هذه اقتراحات جاهزة وليست نتيجة نموذج ذكاء اصطناعي متصل.';
+  result.style.display = 'block';
 }
 </script>
+
 </body>
 </html>
